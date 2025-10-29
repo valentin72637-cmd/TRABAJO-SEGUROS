@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Administrador - Sistema de Seguros</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <h2>Seguros Admin</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="homeCliente.html"><i class="fas fa-users"></i> Clientes</a></li>
+         
+            <li><a href="#"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <h1>Bienvenido, Administrador 👋</h1>
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span>Admin User</span>
+            </div>
+        </header>
+
+        <section class="dashboard-stats">
+           
+            <div class="stat-card">
+                <i class="fas fa-money-check-alt"></i>
+                <h3>Pólizas Activas</h3>
+                <p>3,450</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Siniestros Pendientes</h3>
+                <p>45</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-dollar-sign"></i>
+                <h3>Ingresos (Mes)</h3>
+                <p>$1.2M</p>
+            </div>
+        </section>
+
+        <section class="recent-activity">
+            <h2>Actividad Reciente</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Tipo</th>
+                        <th>Detalle</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2025-10-18</td>
+                        <td>Póliza</td>
+                        <td>Creación nueva póliza #12345</td>
+                        <td class="status-ok">Completado</td>
+                    </tr>
+                    <tr>
+                        <td>2025-10-18</td>
+                        <td>Siniestro</td>
+                        <td>Reporte de Siniestro (Auto)</td>
+                        <td class="status-warning">Pendiente</td>
+                    </tr>
+                    <tr>
+                        <td>2025-10-17</td>
+                        <td>Cliente</td>
+                        <td>Actualización de datos de Juan Pérez</td>
+                        <td class="status-ok">Completado</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+</body>
+</html>

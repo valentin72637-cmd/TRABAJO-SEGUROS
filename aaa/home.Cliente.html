@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mi Área Cliente - Sistema de Seguros</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      color: #333;
+    }
+
+    header {
+      background-color: #0b5ed7;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .client-nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .client-nav a.active {
+      text-decoration: underline;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-profile i {
+      font-size: 1.5em;
+    }
+
+    .logout-btn {
+      color: white;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .logout-btn:hover {
+      color: #ffc107;
+    }
+
+    main {
+      padding: 30px;
+    }
+
+    footer {
+      background-color: #0b5ed7;
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+
+    /* ---- LOGIN ---- */
+    .login-container {
+      background: white;
+      max-width: 400px;
+      margin: 60px auto;
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .login-container h2 {
+      margin-bottom: 20px;
+      color: #0b5ed7;
+    }
+
+    .login-container input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    .login-container button {
+      width: 100%;
+      padding: 10px;
+      background-color: #0b5ed7;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: 0.3s;
+    }
+
+    .login-container button:hover {
+      background-color: #0949aa;
+    }
+
+    .toggle-form {
+      margin-top: 15px;
+      color: #0b5ed7;
+      cursor: pointer;
+      font-size: 0.9em;
+      display: inline-block;
+    }
+
+    .toggle-form:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---- SECCIONES DE SEGUROS ---- */
+    .hero {
+      background: linear-gradient(rgba(11,94,215,0.85), rgba(11,94,215,0.85)),
+                  url('https://images.unsplash.com/photo-1579546929518-9e396f3cc809?auto=format&fit=crop&w=1600&q=80');
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: scale(1.05);
+    }
+
+    .service-card i {
+      font-size: 2.5rem;
+      color: #0b5ed7;
+      margin-bottom: 10px;
+    }
+
+    .service-card h3 {
+      margin-bottom: 10px;
+      color: #0b5ed7;
+    }
+
+    /* ---- FORMULARIO DE COTIZACIÓN ---- */
+    .quote-section {
+      background: #ffffff;
+      padding: 40px;
+      margin-top: 50px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .quote-section h2 {
+      text-align: center;
+      color: #0b5ed7;
+      margin-bottom: 20px;
+    }
+
+    .quote-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+
+    .quote-form input, .quote-form select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    .quote-form button {
+      grid-column: span 2;
+      background-color: #0b5ed7;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .quote-form button:hover {
+      background-color: #0949aa;
+    }
+  </style>
+</head>
+<body>
+  <header class="client-header">
+    <div class="logo"><h1>Seguros XYZ</h1></div>
+    <nav class="client-nav">
+      <a href="#" class="active"><i class="fas fa-home"></i> Inicio</a>
+      <a href="#"><i class="fas fa-file-contract"></i> Mis Pólizas</a>
+      <a href="#"><i class="fas fa-exclamation-triangle"></i> Reportar Siniestro</a>
+      <a href="#"><i class="fas fa-credit-card"></i> Pagos</a>
+    </nav>
+    <div class="user-profile">
+      <i class="fas fa-user-circle"></i>
+      <span>Hola, Administrador</span>
+      <a href="#" class="logout-btn" title="Cerrar sesión"><i class="fas fa-sign-out-alt"></i></a>
+    </div>
+  </header>
+
+  <main id="content">
+    <h2>Resumen de Cuenta</h2>
+    <section class="summary-cards">
+      <div class="card">Contenido del área cliente...</div>
+    </section>
+
+    <!-- NUEVO CONTENIDO A PARTIR DE AQUÍ -->
+    <section class="hero">
+      <h1>Protegé lo que más valorás</h1>
+      <p>Conocé todos nuestros planes de seguros diseñados para vos y tu familia.</p>
+      <button onclick="document.getElementById('cotizacion').scrollIntoView({behavior:'smooth'})" class="btn" style="background:#fff;color:#0b5ed7;padding:10px 20px;border-radius:8px;border:none;font-weight:bold;">Solicitar Cotización</button>
+    </section>
+
+    <section class="services">
+      <div class="service-card">
+        <i class="fas fa-car"></i>
+        <h3>Seguro Automotor</h3>
+        <p>Cubrí tu vehículo ante daños, robos y accidentes, con asistencia 24/7.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-home"></i>
+        <h3>Seguro de Hogar</h3>
+        <p>Protegé tu casa y tus pertenencias contra incendios, robos o inundaciones.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-heartbeat"></i>
+        <h3>Seguro de Salud</h3>
+        <p>Acceso a la mejor atención médica, estudios y tratamientos en todo el país.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-user-shield"></i>
+        <h3>Seguro de Vida</h3>
+        <p>Brindá seguridad económica a tus seres queridos ante cualquier eventualidad.</p>
+      </div>
+    </section>
+
+    <section id="cotizacion" class="quote-section">
+      <h2>Solicitá tu Cotización</h2>
+      <form id="quoteForm" class="quote-form">
+        <input type="text" id="nombre" placeholder="Nombre completo" required>
+        <input type="email" id="correo" placeholder="Correo electrónico" required>
+        <select id="tipo" required>
+          <option value="">Tipo de seguro</option>
+          <option>Automotor</option>
+          <option>Hogar</option>
+          <option>Salud</option>
+          <option>Vida</option>
+        </select>
+        <input type="text" id="detalle" placeholder="Detalles (modelo auto, vivienda, edad, etc.)" required>
+        <button type="submit">Enviar Solicitud</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Seguros XYZ. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const logoutBtn = document.querySelector('.logout-btn');
+    const content = document.getElementById('content');
+
+    logoutBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      Swal.fire({
+        title: '¿Cerrar sesión?',
+        text: 'Tu sesión se cerrará y podrás iniciar o registrar una nueva cuenta.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#0b5ed7',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Sí, salir',
+        cancelButtonText: 'Cancelar'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          localStorage.clear();
+          sessionStorage.clear();
+          document.cookie.split(";").forEach(function(c) {
+            document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");
+          });
+          Swal.fire({
+            title: 'Sesión cerrada',
+            text: 'Mostrando pantalla de acceso...',
+            icon: 'success',
+            timer: 1200,
+            showConfirmButton: false
+          });
+          setTimeout(() => mostrarLogin(), 1300);
+        }
+      });
+    });
+
+    function mostrarLogin() {
+      content.innerHTML = `
+        <div class="login-container" id="loginContainer">
+          <h2>Iniciar Sesión</h2>
+          <form id="loginForm">
+            <input type="text" id="usuario" placeholder="Usuario" required>
+            <input type="password" id="password" placeholder="Contraseña" required>
+            <button type="submit">Ingresar</button>
+          </form>
+          <span class="toggle-form" id="goRegister">¿No tienes cuenta? Regístrate</span>
+        </div>
+      `;
+      activarLogin();
+    }
+
+    function mostrarRegistro() {
+      content.innerHTML = `
+        <div class="login-container" id="registerContainer">
+          <h2>Crear Cuenta</h2>
+          <form id="registerForm">
+            <input type="text" id="newUser" placeholder="Nombre de usuario" required>
+            <input type="email" id="newEmail" placeholder="Correo electrónico" required>
+            <input type="password" id="newPass" placeholder="Contraseña" required>
+            <button type="submit">Registrarme</button>
+          </form>
+          <span class="toggle-form" id="goLogin">¿Ya tienes cuenta? Inicia sesión</span>
+        </div>
+      `;
+      activarRegistro();
+    }
+
+    function activarLogin() {
+      const form = document.getElementById('loginForm');
+      document.getElementById('goRegister').onclick = mostrarRegistro;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const user = form.usuario.value.trim();
+        const pass = form.password.value.trim();
+        const storedUser = localStorage.getItem('user');
+        const storedPass = localStorage.getItem('pass');
+        if (user === storedUser && pass === storedPass) {
+          Swal.fire({
+            title: 'Bienvenido',
+            text: 'Inicio de sesión exitoso.',
+            icon: 'success',
+            timer: 1200,
+            showConfirmButton: false
+          }).then(() => window.location.reload());
+        } else {
+          Swal.fire({icon:'error',title:'Credenciales inválidas',text:'Usuario o contraseña incorrectos.'});
+        }
+      });
+    }
+
+    function activarRegistro() {
+      const form = document.getElementById('registerForm');
+      document.getElementById('goLogin').onclick = mostrarLogin;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const user = form.newUser.value.trim();
+        const email = form.newEmail.value.trim();
+        const pass = form.newPass.value.trim();
+        if (user && email && pass) {
+          localStorage.setItem('user', user);
+          localStorage.setItem('pass', pass);
+          Swal.fire({
+            title: 'Registro exitoso',
+            text: 'Ahora puedes iniciar sesión.',
+            icon: 'success',
+            timer: 1500,
+            showConfirmButton: false
+          });
+          setTimeout(mostrarLogin, 1500);
+        }
+      });
+    }
+
+    // Formulario de cotización
+    const quoteForm = document.getElementById('quoteForm');
+    if (quoteForm) {
+      quoteForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        Swal.fire({
+          icon: 'success',
+          title: 'Solicitud enviada',
+          text: 'Un asesor se pondrá en contacto contigo pronto.',
+          timer: 2000,
+          showConfirmButton: false
+        });
+        quoteForm.reset();
+      });
+    }
+  });
+  </script>
+</body>
+</html>
